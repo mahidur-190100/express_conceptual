@@ -12,6 +12,7 @@ const startServer =async()=>{
 
         await initDB();
         console.log("User Table raedy")
+        console.log("Books Table raedy")
 
 
         app.listen(config.port,()=>{

@@ -16,6 +16,8 @@
 import express from "express";
 import cors from "cors"
 import authRouter from "./modules/auth/auth.router";
+import { loginRouter } from "./modules/login/login.route";
+import bookRouter from "./modules/books/book.route";
 
 const app = express()
 
@@ -33,5 +35,7 @@ app.get('/', (req, res)=>{
 } )
 
 app.use("/api/auth",authRouter);
+app.use("/api/auth",loginRouter)
+app.use("/api/auth",bookRouter);
 
 export default app;

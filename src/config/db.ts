@@ -24,7 +24,23 @@ export const initDB = async()=>{
 
      );
     `
-        )
+        );
+
+     await pool.query(
+        `
+     CREATE TABLE IF NOT EXISTS books(
+     id SERIAL PRIMARY KEY,
+     title VARCHAR(100) NOT NULL,
+     description VARCHAR(255) NOT NULL,
+     author VARCHAR(150)  NOT NULL,
+     isbn VARCHAR(150) NOT NULL,
+     total_copies INT NOT NULL CHECK (total_copies >=0),
+     available_copies INT NOT NULL CHECK (total_copies >=0),
+     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+
+     );
+    `
+     )
         
     } catch (error) {
         

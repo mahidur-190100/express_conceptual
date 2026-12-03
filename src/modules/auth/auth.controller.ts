@@ -1,7 +1,5 @@
 import bcrypt from "bcryptjs";
 import { RequestHandler } from "express";
-import { passwordHelper } from "../../utils/passwordHelpers";
-import { pool } from "../../config/db";
 import { authService } from "./auth.service";
 
 
@@ -9,7 +7,6 @@ import { authService } from "./auth.service";
 
 const register : RequestHandler  = async(req, res, next)=>{
     try {
-        const{name, email, password, role} = req.body;
 
         const result = await authService.InsertUserInDB(req.body)
         // console.log(result)
